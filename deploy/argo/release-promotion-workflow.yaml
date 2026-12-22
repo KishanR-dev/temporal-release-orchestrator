@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  generateName: release-promotion-
+spec:
+  entrypoint: promote-service
+  arguments:
+    parameters:
+      - name: service-name
+        value: edge-sensor-api
+      - name: version
+        value: v2.4.1
+      - name: commit-sha
+        value: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0
+  templates:
+    - name: promote-service
+      steps:
+        - - name: trigger-temporal-release
+            template: curl-orchestrator
+    - name: curl-orchestrator
+      container:
+        image: curlimages/curl:8.11.1
+        command: [sh, -c]
+        args:
+          - |
+            curl -sf -X POST http://temporal-release-orchestrator:8080/api/v1/releases \
+              -H "Content-Type: application/json" \
+              -d '{"service_name":"{{workflow.parameters.service-name}}","version":"{{workflow.parameters.version}}","commit_sha":"{{workflow.parameters.commit-sha}}","environment":"production","requested_by":"argo-ci","require_approval":true}'

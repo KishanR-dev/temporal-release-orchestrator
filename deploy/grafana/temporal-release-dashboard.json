@@ -1,0 +1,73 @@
+{
+  "title": "Temporal Release Orchestrator",
+  "uid": "temporal-release-orchestrator",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Workflows Started vs Completed",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(release_workflows_started_total[5m]))",
+          "legendFormat": "Started/s"
+        },
+        {
+          "expr": "sum by (outcome) (rate(release_workflows_completed_total[5m]))",
+          "legendFormat": "{{outcome}}/s"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Workflow Duration p95 (seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(release_workflow_duration_seconds_bucket[5m])) by (le, service))",
+          "legendFormat": "{{service}} p95"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "SOC2 Policy Gate Evaluations",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (outcome) (release_soc2_policy_evaluations_total)",
+          "legendFormat": "{{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Activity Retries",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (activity) (release_activity_retries_total)",
+          "legendFormat": "{{activity}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Automated Rollbacks",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (service, reason) (release_rollbacks_total)",
+          "legendFormat": "{{service}} ({{reason}})"
+        }
+      ]
+    }
+  ]
+}

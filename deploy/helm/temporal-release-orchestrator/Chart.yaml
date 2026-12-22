@@ -1,0 +1,6 @@
+apiVersion: v2
+name: temporal-release-orchestrator
+description: Durable Go + Temporal CI/CD release promotion orchestrator and SOC2 audit plane
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,10 @@
+node_modules/
+web/.next/
+web/out/
+coverage.out
+dist/
+*.exe
+.env
+
+coverage
+*.tsbuildinfo
