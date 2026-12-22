@@ -16,9 +16,9 @@ RUN npm run build
 FROM node:22-alpine
 RUN apk add --no-cache ca-certificates curl tar gzip && adduser -D -u 10001 appuser
 
-# Install official Temporal CLI (includes local dev server for single-container Spaces/Render)
+# Install official Temporal CLI (includes local dev server for single-container Render/Docker)
 ARG TEMPORAL_CLI_VERSION=1.1.2
-RUN curl -fsSL "https://temporal.download/cli/archive/v${TEMPORAL_CLI_VERSION}?platform=linux&arch=amd64" -o /tmp/temporal.tar.gz \
+RUN curl -fsSL "https://github.com/temporalio/cli/releases/download/v${TEMPORAL_CLI_VERSION}/temporal_cli_${TEMPORAL_CLI_VERSION}_linux_amd64.tar.gz" -o /tmp/temporal.tar.gz \
   && tar -xzf /tmp/temporal.tar.gz -C /usr/local/bin temporal \
   && rm -f /tmp/temporal.tar.gz \
   && chmod +x /usr/local/bin/temporal
@@ -27,7 +27,7 @@ COPY --from=go-builder /bin/orchestrator /usr/local/bin/orchestrator
 COPY --from=web-builder /app/web/.next/standalone /app/web
 COPY --from=web-builder /app/web/.next/static /app/web/.next/static
 COPY deploy/hf/start.sh /usr/local/bin/start.sh
-RUN chmod +x /usr/local/bin/start.sh
+RUN tr -d '\r' < /usr/local/bin/start.sh > /tmp/start.sh && mv /tmp/start.sh /usr/local/bin/start.sh && chmod +x /usr/local/bin/start.sh
 
 USER appuser
 EXPOSE 7860
