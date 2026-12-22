@@ -24,9 +24,18 @@ func main() {
 	temporalAddr := envOrDefault("TEMPORAL_ADDRESS", "localhost:7233")
 	httpAddr := envOrDefault("HTTP_ADDR", ":8080")
 
-	c, err := client.Dial(client.Options{
-		HostPort: temporalAddr,
-	})
+	var c client.Client
+	var err error
+	for attempt := 1; attempt <= 15; attempt++ {
+		c, err = client.Dial(client.Options{
+			HostPort: temporalAddr,
+		})
+		if err == nil {
+			break
+		}
+		logger.Warn("waiting for Temporal server", "address", temporalAddr, "attempt", attempt, "error", err)
+		time.Sleep(time.Second)
+	}
 	if err != nil {
 		logger.Error("failed to dial Temporal server", "address", temporalAddr, "error", err)
 		os.Exit(1)

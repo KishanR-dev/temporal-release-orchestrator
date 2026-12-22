@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: temporal-release-orchestrator
+    runtime: docker
+    dockerfilePath: ./Dockerfile.space
+    plan: free
+    envVars:
+      - key: PORT
+        value: "10000"
+    healthCheckPath: /healthz
