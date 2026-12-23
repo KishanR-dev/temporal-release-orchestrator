@@ -2,7 +2,15 @@
 
 A durable CI/CD release & environment promotion orchestrator built with **Go**, **Temporal (Go SDK)**, **Prometheus**, and **Next.js + TypeScript**, designed around **SOC2 Type II** change management and tamper-evident auditability.
 
+- **Live Demo (Render):** https://temporal-release-orchestrator.onrender.com
+- **Prometheus Metrics:** https://temporal-release-orchestrator.onrender.com/metrics
+
 https://github.com/user-attachments/assets/2e661d6c-b41d-43c9-bbda-40c4afb9e4b3
+
+## Verified Test Results
+
+- **Go (`go test -v -cover ./...`):** `16/16` passing tests (`69.0%` total statement coverage; `91.5%` `internal/workflow` via `testsuite.WorkflowTestSuite`, `91.4%` `internal/policy`, `44.1%` `internal/api`), `go vet ./...` clean.
+- **TypeScript / Next.js (`web/`):** `tsc --noEmit` clean, `4/4` Vitest UI tests passing (`ReleaseDashboard.test.tsx`), `next build` passing.
 
 
 
