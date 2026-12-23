@@ -2,6 +2,10 @@
 
 A durable CI/CD release & environment promotion orchestrator built with **Go**, **Temporal (Go SDK)**, **Prometheus**, and **Next.js + TypeScript**, designed around **SOC2 Type II** change management and tamper-evident auditability.
 
+https://github.com/user-attachments/assets/2e661d6c-b41d-43c9-bbda-40c4afb9e4b3
+
+
+
 ## Architecture
 
 ```
